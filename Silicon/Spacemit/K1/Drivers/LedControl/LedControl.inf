@@ -1,0 +1,46 @@
+## @file
+#
+#  LED Control Driver for Spacemit platforms
+#
+#  Copyright (c) 2024, SpacemiT Co., Ltd. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = LedControl
+  FILE_GUID                      = 5D8C7E4F-9B9A-4A5D-B3E2-F78C614F562A
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = LedControlDriverEntryPoint
+
+[Sources]
+  LedControl.c
+  LedControl.h
+  LedPcdConfig.h
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+  Silicon/Spacemit/K1/K1.dec
+
+[LibraryClasses]
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  TimerLib
+  PcdLib
+
+[Protocols]
+  gEmbeddedGpioProtocolGuid
+  gEfiRscHandlerProtocolGuid
+  gLedControlProtocolGuid
+
+[Pcd]
+  gSpacemitTokenSpaceGuid.PcdLedConfigs
+
+[Depex]
+  gEmbeddedGpioProtocolGuid

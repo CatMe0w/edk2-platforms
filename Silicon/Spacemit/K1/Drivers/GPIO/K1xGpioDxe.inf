@@ -1,0 +1,49 @@
+## @file
+#
+#  Copyright (c) 2024, SpacemiT Co., Ltd. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = K1xGpioDxe
+  FILE_GUID                      = 6C6E26DC-CA1E-B851-5F72-231CD5055C0F
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = K1xGpioDxeInitialize
+
+[Sources]
+  K1xGpioDxe.c
+  K1xGpioDxe.h
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+  Silicon/Spacemit/K1/K1.dec
+
+[LibraryClasses]
+  DebugLib
+  MemoryAllocationLib
+  UefiDriverEntryPoint
+  UefiLib
+  IoLib
+  PcdLib
+  DxeServicesTableLib
+  MemoryManagementLib
+
+[Protocols]
+  gEmbeddedGpioProtocolGuid
+
+[Pcd]
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMFPRRegBase
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPBClockRegBase
+  gSpacemitTokenSpaceGuid.PcdGpioControllerBase
+  gSpacemitTokenSpaceGuid.PcdGpioControllerCount
+  gSpacemitTokenSpaceGuid.PcdGpioPinCount
+
+[Depex]
+  TRUE
+

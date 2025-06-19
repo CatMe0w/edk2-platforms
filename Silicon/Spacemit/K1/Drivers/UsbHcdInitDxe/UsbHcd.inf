@@ -1,0 +1,61 @@
+#  UsbHcd.inf
+#
+#  Copyright 2017, 2020 NXP
+#  Copyright 2025, SpacemiT Co., Ltd. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+
+[Defines]
+  INF_VERSION                     = 0x0001001A
+  BASE_NAME                       = UsbHcdDxe
+  FILE_GUID                       = 196e7c2a-37b2-4b85-8683-718588952449
+  MODULE_TYPE                     = DXE_DRIVER
+  VERSION_STRING                  = 1.0
+  ENTRY_POINT                     = InitializeUsbHcd
+
+[Sources.common]
+  UsbHcd.c
+  UsbHcd.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Silicon/Spacemit/K1/K1.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  TimerLib
+  MemoryAllocationLib
+  MemoryManagementLib
+  NonDiscoverableDeviceRegistrationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[FixedPcd]
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPMURegBase
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMPMURegBase
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMFPRRegBase
+  gSpacemitK1TokenSpaceGuid.PcdUsb0BaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb0PhyBaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb0Enable
+  gSpacemitK1TokenSpaceGuid.PcdUsb1BaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb1PhyBaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb3BaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb2PhyBaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb3PhyBaseAddr
+  gSpacemitK1TokenSpaceGuid.PcdCombPhySelAddr
+  gSpacemitK1TokenSpaceGuid.PcdUsb0Enable
+  gSpacemitK1TokenSpaceGuid.PcdUsb1Enable
+  gSpacemitK1TokenSpaceGuid.PcdUsb2Enable
+  gSpacemitK1TokenSpaceGuid.PcdUsb3Enable
+
+[Guids]
+  gEfiEndOfDxeEventGroupGuid
+
+[Depex]
+  TRUE

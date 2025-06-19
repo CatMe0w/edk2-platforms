@@ -1,0 +1,190 @@
+## @file
+#  SpacemiT public interfaces
+#
+#  Copyright (c) 2024, SpacemiT Co., Ltd. All rights reserved.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+
+[Defines]
+  DEC_SPECIFICATION              = 0x0001001b
+  PACKAGE_NAME                   = SpacemitPkg
+  PACKAGE_GUID                   = 3432C676-499F-43D9-872F-FCA6F0A3BC74
+  PACKAGE_VERSION                = 1.0
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  SpacemitSecLib|Include/Library/SpacemitSecLib.h
+  SpacemitSecHelperLib|Include/Library/SpacemitSecHelperLib.h
+
+[Guids]
+  gSpacemitTokenSpaceGuid = {0x0CC96275, 0x3C36, 0x4A0A, {0xA8, 0x33, 0x53, 0x04, 0xDF, 0x0A, 0xD0, 0x44}}
+  gShellSfHiiGuid = {0x63afaa11, 0xacd9, 0x46e1, {0x8b, 0xff, 0x61, 0x2e, 0xe5, 0xa5, 0x24, 0xc5} }
+  gShellEepromHiiGuid = {0xF75BF9A8, 0x839E, 0xFF56, {0xFE, 0x5A, 0xFF, 0xC5, 0x33, 0xA4, 0xD8, 0x17}}
+  gShellI2cHiiGuid = {0x7B5E10A5, 0xEE0F, 0xEF74, {0x33, 0xAB, 0x2C, 0x2F, 0x41, 0xB7, 0xA6, 0x80}}
+  gSpacemitProductVariableGuid = {0x4F556D5E, 0xCF38, 0xCDF8, {0x22, 0x9C, 0x01, 0x78, 0xD0, 0x0F, 0xF0, 0x43}}
+
+  #
+  # Platform Manager menu related GUID
+  #
+  gPlatformManagerFormsetGuid  = {0x2faa29ba, 0x0cf4, 0x4dcf, {0x86, 0x69, 0x4a, 0x44, 0x53, 0x2a, 0x69, 0x4f}}
+  gPlatformManagerEntryEventGuid = {0x9ce8ecb7, 0x0e87, 0x4ae0, {0x90, 0x66, 0xc1, 0x3d, 0xfa, 0xfb, 0x6d, 0x36}}
+  gPlatformManagerExitEventGuid  = {0x8dca33d6, 0x13cb, 0x4272, {0x81, 0x67, 0xe9, 0x97, 0x97, 0x9f, 0xdd, 0x50}}
+
+[Ppis]
+
+[Protocols]
+  gSpacemitSpiMasterProtocolGuid = {0xc37b64e7, 0x7352, 0x4560, {0xac, 0xc2, 0x68, 0xca, 0xdc, 0x13, 0xce, 0x67}}
+  gSpacemitSpiFlashProtocolGuid  = {0x9b70b19b, 0x8a29, 0x4651, {0x90, 0x36, 0x2c, 0x6a, 0xae, 0xae, 0x9e, 0xe7}}
+  gSpacemitEspiMasterProtocolGuid = {0xd68a63dc,0x0d24, 0x4a60, {0xbd, 0x7c, 0x1f, 0xc5, 0xf4, 0x91, 0x21, 0x2e}}
+  gEfiI2cDeviceGuid = { 0xAC5DAA9E, 0x4D7B, 0x4C36, { 0x9E, 0x37, 0x48, 0xC7, 0x9A, 0xC5, 0x31, 0x2D }}
+  gSpacemitEepromProtocolGuid = {0x59fc3843, 0xd8d4, 0x40aa, {0xae, 0x07, 0x38, 0x96, 0x71, 0x38, 0x50, 0x00}}
+  gSpacemitTlvInfoProtocolGuid = { 0x8F7D7B1E, 0x0E1C, 0x4C98, { 0xB1, 0x2E, 0x4E, 0xCF, 0xB3, 0x35, 0x60, 0x80 } }
+  gEfiFdtFixupProtocolGuid = {0xe617d64c, 0xfe08, 0x46da, {0xf4, 0xdc, 0xbb, 0xd5, 0x87, 0x0c, 0x73, 0x00}}
+  gRiscVIommuIsInitedProtocolGuid = {0x1a6b78b0, 0xe251, 0x409e, {0x89, 0x90, 0xdf, 0x3d, 0x85, 0xbb, 0xec, 0xe5}}
+  gSpacemitFlashFvbServiceReadyProtocolGuid = { 0x91C58F77, 0xFFDB, 0x0563, { 0x76, 0x8E, 0x43, 0xB4, 0x75, 0x1A, 0x71, 0xBB }}
+  gSpacemitPlatformInfoProtocolGuid = { 0x6b157401, 0xaaf0, 0x4b6f, { 0x81, 0xb5, 0x3e, 0x15, 0x4a, 0x56, 0xf5, 0xd9 }}
+
+[PcdsFeatureFlag]     # TokenNumber style is 0x0XXXXXXX, e.g. 0x00000001, 0x00000002, ...
+  gSpacemitTokenSpaceGuid.PcdRamDiskSupported|FALSE|BOOLEAN|0x00000001
+  gSpacemitTokenSpaceGuid.PcdSpiFlashSoftReset|FALSE|BOOLEAN|0x00000002
+  gSpacemitTokenSpaceGuid.PcdEscEnterBootMenu|TRUE|BOOLEAN|0x00000003
+
+[PcdsFixedAtBuild]    # TokenNumber style is 0x1XXXXXXX, e.g. 0x10000001, 0x10000002, ...
+  gSpacemitTokenSpaceGuid.PcdSecStackBase|0|UINT64|0x10000001
+  gSpacemitTokenSpaceGuid.PcdSecStackSize|0x10000|UINT64|0x10000002
+  # This UEFI memory region is used in SEC phase to create HOBs, load DXE, etc.
+  #     Base = PcdSecStackBase + PcdSecStackSize - PcdSecUefiMemorySize
+  #     Size = PcdSecUefiMemorySize  (DEFAULT: 0x02000000 = 32MB)
+  # (The top of the UEFI memory region is reserved for the stack.)
+  gSpacemitTokenSpaceGuid.PcdSecUefiMemorySize|0x02000000|UINT64|0x10000003
+
+  # The maximum physical memory and I/O addressability.
+  #   e.g. for RISC-V MMU type sv39/sv48/sv57, the width of physical address is 56-bit.
+  gSpacemitTokenSpaceGuid.PcdMemoryAddressWidthMax|56|UINT8|0x10000004
+  gSpacemitTokenSpaceGuid.PcdIoAddressWidthMax|56|UINT8|0x10000005
+
+  gSpacemitTokenSpaceGuid.PcdRamDiskBase|0xffffffffffffffff|UINT64|0x10000006
+  gSpacemitTokenSpaceGuid.PcdRamDiskSize|0|UINT64|0x10000007
+
+  # spiflash memory map(XIP mode) address
+  gSpacemitTokenSpaceGuid.PcdSFMemMapBaseAddress|0|UINT64|0x10000008
+
+  gSpacemitTokenSpaceGuid.PcdDefaultSerialNumber|"0123456789ABCDEF"|VOID*|0x10000010
+  gSpacemitTokenSpaceGuid.PcdDefaultPartNumber|"0123456789"|VOID*|0x10000011
+
+  gSpacemitTokenSpaceGuid.PcdFdBaseAddress|0|UINT64|0x10000020
+  gSpacemitTokenSpaceGuid.PcdFvBaseAddress|0|UINT64|0x10000021
+  gSpacemitTokenSpaceGuid.PcdFdSize|0|UINT32|0x10000022
+  gSpacemitTokenSpaceGuid.PcdFvSize|0|UINT32|0x10000023
+
+  gSpacemitTokenSpaceGuid.PcdMaxIoPortAddress|0xFFFFFFFFFFFFFFFF|UINT64|0x10000024
+
+  gSpacemitTokenSpaceGuid.PcdBoardPciRootBridgeResourceConfigTable|{0x0}|PCI_ROOT_BRIDGE_RESOURCE_CONFIG_ARRAY|0x10000025 {
+    <HeaderFiles>
+      Library/PciRootBrdigeResourceConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  # eSPI IP Address
+  gSpacemitTokenSpaceGuid.PcdSpacemitEspiCfgBase|0x0|UINT64|0x10000026
+  gSpacemitTokenSpaceGuid.PcdSpacemitEspiIoBase|0x0|UINT64|0x10000027
+  gSpacemitTokenSpaceGuid.PcdSpacemitEspiFlashBase|0x0|UINT64|0x10000028
+
+  gSpacemitTokenSpaceGuid.PcdDwPcieControllerConfigTable|{0x0}|DW_PCIE_CONTROLLER_CONFIGS|0x10000029 {
+    <HeaderFiles>
+      Library/DesignWarePcieControllerConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  # I2C Controller Configuration Structure
+  gSpacemitTokenSpaceGuid.PcdI2cControllerConfigs|{0x0}|I2C_CONTROLLER_CONFIG_ARRAY|0x10000030 {
+    <HeaderFiles>
+      Drivers/I2CMaster/I2CMaster/I2cPcdConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  # I2C Slave Device Configuration Structure
+  gSpacemitTokenSpaceGuid.PcdI2cSlaveConfig|{0x0}|I2C_SLAVE_CONFIG_ARRAY|0x10000031 {
+    <HeaderFiles>
+      Drivers/I2CMaster/I2CMaster/I2cPcdConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  # EEPROM Configuration Structure
+  gSpacemitTokenSpaceGuid.PcdEepromConfigs|{0x0}|EEPROM_CONFIG_ARRAY|0x10000032 {
+    <HeaderFiles>
+      Drivers/I2CMaster/Eeprom/EepromPcdConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  # RISC-V IOMMU Configuration Structure
+  gSpacemitTokenSpaceGuid.PcdRiscVIommuConfigTable|{0x0}|RISCV_IOMMU_CONFIGS|0x10000033 {
+    <HeaderFiles>
+      Drivers/RiscVIommuDxe/RiscVIommuConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  gSpacemitTokenSpaceGuid.PcdSpacemitLpcCfgBase|0x0|UINT64|0x10000034
+  gSpacemitTokenSpaceGuid.PcdSpacemitLpcIoBase|0x0|UINT64|0x10000035
+  gSpacemitTokenSpaceGuid.PcdSpacemitLpcFlashBase|0x0|UINT64|0x10000036
+
+[PcdsPatchableInModule]   # TokenNumber style is 0x2XXXXXXX, e.g. 0x20000001, 0x20000002, ...
+
+[PcdsDynamic]     # TokenNumber style is 0x3XXXXXXX, e.g. 0x30000001, 0x30000002, ...
+  #
+  # SMBIOS Type 0
+  #
+  gSpacemitTokenSpaceGuid.PcdEcFirmwareRevision|0x00FF00FF|UINT32|0x30000001
+
+  #
+  # SMBIOS Type 1
+  #
+  gSpacemitTokenSpaceGuid.PcdSmbiosSystemManufacturer|L"To Be Filled By O.E.M."|VOID*|0x30000002
+  gSpacemitTokenSpaceGuid.PcdSmbiosSystemProductName|L"To Be Filled By O.E.M."|VOID*|0x30000003
+  gSpacemitTokenSpaceGuid.PcdSmbiosSystemVersion|L"To Be Filled By O.E.M."|VOID*|0x30000004
+  gSpacemitTokenSpaceGuid.PcdSmbiosSystemSerialNumber|L"To Be Filled By O.E.M."|VOID*|0x30000005
+  gSpacemitTokenSpaceGuid.PcdSmbiosSystemSKU|L"To Be Filled By O.E.M."|VOID*|0x30000006
+  gSpacemitTokenSpaceGuid.PcdSmbiosSystemFamily|L"To Be Filled By O.E.M."|VOID*|0x30000007
+
+  #
+  # SMBIOS Type 2
+  #
+  gSpacemitTokenSpaceGuid.PcdSmbiosBaseBoardManufacturer|L"To Be Filled By O.E.M."|VOID*|0x30000008
+  gSpacemitTokenSpaceGuid.PcdSmbiosBaseBoardProductName|L"To Be Filled By O.E.M."|VOID*|0x30000009
+  gSpacemitTokenSpaceGuid.PcdSmbiosBaseBoardVersion|L"To Be Filled By O.E.M."|VOID*|0x3000000A
+  gSpacemitTokenSpaceGuid.PcdSmbiosBaseBoardSerialNumber|L"To Be Filled By O.E.M."|VOID*|0x3000000B
+  gSpacemitTokenSpaceGuid.PcdSmbiosBaseBoardAssertTag|L"To Be Filled By O.E.M."|VOID*|0x3000000C
+  gSpacemitTokenSpaceGuid.PcdSmbiosBaseBoardChassisLocation|L"To Be Filled By O.E.M."|VOID*|0x3000000D
+
+  #
+  # SMBIOS Type 3
+  #
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisManufacturer|L"To Be Filled By O.E.M."|VOID*|0x3000000E
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisVersion|L"To Be Filled By O.E.M."|VOID*|0x3000000F
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisSerialNumber|L"To Be Filled By O.E.M."|VOID*|0x30000010
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisAssertTag|L"To Be Filled By O.E.M."|VOID*|0x30000011
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisSKU|L"To Be Filled By O.E.M."|VOID*|0x30000012
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisType|0|UINT8|0x30000013
+  gSpacemitTokenSpaceGuid.PcdSmbiosClassisHeight|0|UINT8|0x30000014
+
+  #
+  # eSPI Mode for KCS
+  #
+  gSpacemitTokenSpaceGuid.PcdEspiModeEnable|TRUE|BOOLEAN|0x30000015
+
+[PcdsDynamicEx]   # TokenNumber style is 0x4XXXXXXX, e.g. 0x40000001, 0x40000002, ...

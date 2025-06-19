@@ -1,0 +1,17 @@
+//
+// Copyright (c) 2020 - 2021, Ampere Computing LLC. All rights reserved.<BR>
+// Copyright (c) 2025, Spacemit Ltd. All rights reserved.<BR>
+//
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+//
+
+#langdef en-US  "English"
+
+#string STR_CPU_FORM                    #language en-US "CPU Configuration"
+#string STR_CPU_FORM_HELP               #language en-US "CPU Configuration"
+#string STR_CPU_FORM_SEPERATE_LINE      #language en-US ""
+
+#string STR_CPU_OVERCLOCKING_PROMPT     #language en-US "CPU Overclocking"
+#string STR_CPU_OVERCLOCKING_HELP       #language en-US "CPU frequency higher than recommended are NOT guaranteed to be stable. If the system becomes unstable, should disalbe it."
+#string STR_CPU_OVERCLOCKING_ENABLE     #language en-US "ENABLE"
+#string STR_CPU_OVERCLOCKING_DISABLE    #language en-US "DISABLE"

@@ -1,0 +1,50 @@
+#/** @file
+#
+#  Copyright (c) 2024, Spacemit Ltd. All rights reserved.<BR>
+#  Copyright (c) 2011, ARM Ltd. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#**/
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HdmiGraphicsDxe
+  FILE_GUID                      = 3a53f6e2-9154-49c1-ab0d-d92ff5e4d796
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = HdmiGraphicsOutputDxeInitialize
+
+[Sources.common]
+  HdmiGraphicsOutputDxe.c
+  Dpu.c
+  Hdmi.c
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+  Silicon/Spacemit/K1/K1.dec
+
+[LibraryClasses]
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+  UefiDriverEntryPoint
+  CacheMaintenanceLib
+  MemoryManagementLib
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiDevicePathToTextProtocolGuid
+  gEmbeddedExternalDeviceProtocolGuid
+
+[FixedPcd]
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPMURegBase        ## CONSUMES
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPBSpareRegBase    ## CONSUMES
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitHDMIRegBase        ## CONSUMES
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitHDMIDpuRegBase     ## CONSUMES
+
+[Depex]
+  TRUE

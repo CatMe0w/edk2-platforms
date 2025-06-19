@@ -1,0 +1,43 @@
+## @file
+#  PCI Host Bridge Library instance for Spacemit K1 SOC
+#
+#  Copyright (c) 2017, Linaro Ltd. All rights reserved.<BR>
+#  Copyright (c) 2019 Marvell International Ltd. All rights reserved.<BR>
+#  Copyright (c) 2024 Spacemit Ltd. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = K1PciHostBridgeDxe
+  FILE_GUID                      = 504820f4-dc9f-4720-9537-017a3cb6b7fa
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = NULL|DXE_DRIVER
+  CONSTRUCTOR                    = K1PciHostBridgeDxeConstructor
+  DESTRUCTOR                     = K1PciHostBridgeDxeDestructor
+
+[Sources]
+  PcieHostBridgeControllerDxe.c
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  IoLib
+  DevicePathLib
+  MemoryAllocationLib
+  PcdLib
+  MemoryManagementLib
+  DesignWarePcieControllerLib
+
+[Pcd]
+  gSpacemitTokenSpaceGuid.PcdDwPcieControllerConfigTable
+  gSpacemitTokenSpaceGuid.PcdBoardPciRootBridgeResourceConfigTable

@@ -1,0 +1,45 @@
+## @file
+#  A driver to register a RAM disk.
+#
+#  Copyright (c) 2024, SpacemiT Co., Ltd. All rights reserved.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = RamDiskRegisterDxe
+  FILE_GUID                      = D79145A3-AE45-49FF-A092-D96A3C9A0245
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = RamDiskRegisterDxeEntryPoint
+
+[Sources]
+  RamDiskRegisterDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  DebugLib
+  PcdLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiRamDiskProtocolGuid        ## SOMETIMES_CONSUMES
+
+[Guids]
+  gEfiVirtualDiskGuid            ## SOMETIMES_CONSUMES ## GUID
+
+[FeaturePcd]
+  gSpacemitTokenSpaceGuid.PcdRamDiskSupported       ## CONSUMES
+
+[FixedPcd]
+  gSpacemitTokenSpaceGuid.PcdRamDiskBase            ## SOMETIMES_CONSUMES
+  gSpacemitTokenSpaceGuid.PcdRamDiskSize            ## SOMETIMES_CONSUMES
+
+[Depex]
+  gEfiRamDiskProtocolGuid

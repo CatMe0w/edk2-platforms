@@ -1,0 +1,47 @@
+#/** @file
+#
+#    Copyright (c) 2016, Hisilicon Limited. All rights reserved.
+#    Copyright (c) 2016, Linaro Limited. All rights reserved.
+#    Copyright (c) 2025, Spacemit Limited. All rights reserved.
+#
+#    SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#**/
+
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = SpacemitK1PlatformInfoDxe
+  FILE_GUID                      = A19BD9B7-5141-4AC2-A54F-D1E4515E6DA6
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SpacemitK1PlatformInfoEntryPoint
+
+
+[Sources]
+  PlatformInfoDxe.c
+  DdrFrequency.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+  Silicon/Spacemit/K1/K1.dec
+
+[LibraryClasses]
+  IoLib
+  PcdLib
+  HobLib
+  UefiDriverEntryPoint
+  MemoryManagementLib
+
+[Protocols]
+  gSpacemitTlvInfoProtocolGuid          ## CONSUMES
+  gSpacemitPlatformInfoProtocolGuid     ## PRODUCES
+
+[Guids]
+
+[Pcd]
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPMURegBase
+
+[Depex]
+  gSpacemitTlvInfoProtocolGuid

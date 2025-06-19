@@ -1,0 +1,53 @@
+#
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SpacemitK1QspiDxe
+  FILE_GUID                      = 24150afa-3adb-4beb-b7ba-b73082383d7a
+  MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SpacemitK1QspiEntryPoint
+
+[Sources]
+  QspiDxe.c
+  QspiDxe.h
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Silicon/Spacemit/SpacemitPkg.dec
+  Silicon/Spacemit/K1/K1.dec
+
+[LibraryClasses]
+  DebugLib
+  DxeServicesTableLib
+  IoLib
+  MemoryAllocationLib
+  NorFlashInfoLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+  UefiRuntimeLib
+  MemoryManagementLib
+  TimerLib
+
+[Guids]
+  gEfiEventVirtualAddressChangeGuid
+
+[FixedPcd]
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPMURegBase
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMPMURegBase
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMFPRRegBase
+  gSpacemitK1TokenSpaceGuid.PcdQspiMaxFrequency
+  gSpacemitK1TokenSpaceGuid.PcdQspiRegBase
+  gSpacemitTokenSpaceGuid.PcdSFMemMapBaseAddress
+
+[Protocols]
+  gSpacemitSpiMasterProtocolGuid
+
+[Depex]
+  TRUE

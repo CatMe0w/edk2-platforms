@@ -1,0 +1,71 @@
+## @file
+#  SpacemiT public interfaces
+#
+#  Copyright (c) 2024, SpacemiT Co., Ltd. All rights reserved.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+
+[Defines]
+  DEC_SPECIFICATION              = 0x0001001b
+  PACKAGE_NAME                   = SpacemitK1
+  PACKAGE_GUID                   = 2e3e2ec5-86eb-4b19-a73c-30c7a59758ed
+  PACKAGE_VERSION                = 1.0
+
+[Protocols]
+  gSpacemitK1MmcHostProtocolGuid = {0x08EF1FC1, 0xC488, 0x4507, {0x8E, 0xD0, 0x4C, 0x13, 0xA2, 0x9E, 0xD0, 0x04}}
+  gLedControlProtocolGuid = { 0x25E46BD7, 0x3ED8, 0xBBC0, { 0x2B, 0x4A, 0xFA, 0xD5, 0x2B, 0x1B, 0x65, 0x75 } }
+
+[Guids]
+  gSpacemitK1TokenSpaceGuid = {0xbf8e77b8, 0xfbaf, 0x409f, {0x8b, 0xb4, 0xc9, 0xf2, 0xa0, 0x06, 0xe0, 0xf0}}
+
+[PcdsFixedAtBuild]
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMPMURegBase|0x0|UINT64|0x00000001
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPMURegBase|0x0|UINT64|0x00000002
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPBSpareRegBase|0x0|UINT64|0x00000003
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitAPBClockRegBase|0x0|UINT64|0x00000004
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitMFPRRegBase|0x0|UINT64|0x00000005
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitWDTRegBase|0x0|UINT64|0x00000006
+
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitHDMIRegBase|0x0|UINT64|0x00001001
+  gSpacemitK1TokenSpaceGuid.PcdSpacemitHDMIDpuRegBase|0x0|UINT64|0x00001002
+
+  # SD/eMMC Host controller Configuration Structure
+  gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs|{0x0}|MMC_HOST_CONTROLLER_CONFIG_ARRAY|0x00002001 {
+    <HeaderFiles>
+      K1/Drivers/SdHostDxe/MmcHostPcdConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+	  Silicon/Spacemit/K1/K1.dec
+  }
+
+  gSpacemitK1TokenSpaceGuid.PcdQspiRegBase|0|UINT32|0x00003005
+  gSpacemitK1TokenSpaceGuid.PcdQspiMaxFrequency|0|UINT32|0x00003006
+
+  # GPIO Controller Configuration
+  gSpacemitTokenSpaceGuid.PcdGpioControllerBase|0|UINT64|0x10000033
+  gSpacemitTokenSpaceGuid.PcdGpioControllerCount|0|UINT32|0x10000034
+  gSpacemitTokenSpaceGuid.PcdGpioPinCount|0|UINT32|0x10000035
+
+  # LED Configuration Structure
+  gSpacemitTokenSpaceGuid.PcdLedConfigs|{0x0}|LED_CONFIG_ARRAY|0x10000036 {
+    <HeaderFiles>
+      K1/Drivers/LedControl/LedPcdConfig.h
+    <Packages>
+      MdePkg/MdePkg.dec
+      Silicon/Spacemit/SpacemitPkg.dec
+  }
+
+  # Pcds for USB
+  gSpacemitK1TokenSpaceGuid.PcdUsb0BaseAddr|0|UINT64|0x00004000
+  gSpacemitK1TokenSpaceGuid.PcdUsb0PhyBaseAddr|0|UINT64|0x00004001
+  gSpacemitK1TokenSpaceGuid.PcdUsb1BaseAddr|0|UINT64|0x00004002
+  gSpacemitK1TokenSpaceGuid.PcdUsb1PhyBaseAddr|0|UINT64|0x00004003
+  gSpacemitK1TokenSpaceGuid.PcdUsb3BaseAddr|0|UINT64|0x00004004
+  gSpacemitK1TokenSpaceGuid.PcdUsb2PhyBaseAddr|0|UINT64|0x00004005
+  gSpacemitK1TokenSpaceGuid.PcdUsb3PhyBaseAddr|0|UINT64|0x00004006
+  gSpacemitK1TokenSpaceGuid.PcdCombPhySelAddr|0|UINT64|0x00004007
+  gSpacemitK1TokenSpaceGuid.PcdUsb0Enable|FALSE|BOOLEAN|0x00004008
+  gSpacemitK1TokenSpaceGuid.PcdUsb1Enable|FALSE|BOOLEAN|0x00004009
+  gSpacemitK1TokenSpaceGuid.PcdUsb2Enable|FALSE|BOOLEAN|0x0000400a
+  gSpacemitK1TokenSpaceGuid.PcdUsb3Enable|FALSE|BOOLEAN|0x0000400b
