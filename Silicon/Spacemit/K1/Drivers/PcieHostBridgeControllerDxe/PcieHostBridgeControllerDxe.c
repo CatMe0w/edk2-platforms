@@ -938,14 +938,12 @@ K1PciHostBridgeInit (
 
   if (!PcieLinkUp (Port, LINK_SPEED_GEN_2)) {
     DEBUG ((DEBUG_ERROR, "%a: PCIE-%d: Link down\n", __FUNCTION__, Port));
-    return EFI_DEVICE_ERROR;
+  } else {
+    DEBUG (
+           (DEBUG_INFO, "%a: PCIE-%d: Link up (Gen%d-x%d)\n", __FUNCTION__, Port,
+            GetLinkSpeed (Port), GetLinkWidth (Port))
+           );
   }
-
-  DEBUG (
-         (DEBUG_INFO, "%a: PCIE-%d: Link up (Gen%d-x%d)\n", __FUNCTION__, Port,
-          GetLinkSpeed (Port),
-          GetLinkWidth (Port))
-         );
 
   return EFI_SUCCESS;
 }
