@@ -155,14 +155,18 @@ AddReservedMemoryMap (
   UINT64                Size;
   INTN                  NumRsv, i;
   INT32                 NumAddrCells, NumSizeCells;
+  uint64_t              FdtAddr, FdtSize;
 
   NumRsv = fdt_num_mem_rsv (FdtPointer);
 
   /* Look for an existing entry and add it to the efi mem map. */
   for (i = 0; i < NumRsv; i++) {
-    if (fdt_get_mem_rsv (FdtPointer, i, &Addr, &Size) != 0) {
+    if (fdt_get_mem_rsv (FdtPointer, i, &FdtAddr, &FdtSize) != 0) {
       continue;
     }
+    
+    Addr = (EFI_PHYSICAL_ADDRESS)FdtAddr;
+    Size = (UINT64)FdtSize;
 
     BuildMemoryAllocationHob (
       Addr,
