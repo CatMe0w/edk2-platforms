@@ -115,36 +115,16 @@ SMBIOS_TABLE_TYPE7  mCacheInfoType7_L1I = {
   // Enabled/Disabled   :1  (Enabled)
   // Operational Mode   :2  (Unknown)
   // Reserved           :6
-  0x0020,                   // Maximum Size (32KB with 1K granularity)
-  0x0020,                   // Install Size (32KB with 1K granularity)
-  {
-    // Supported SRAM Type
-    0,  // Other             :1
-    0,  // Unknown           :1
-    0,  // NonBurst          :1
-    1,  // Burst             :1
-    0,  // PiplelineBurst    :1
-    1,  // Synchronous       :1
-    0,  // Asynchronous      :1
-    0   // Reserved          :9
-  },
-  {
-    // Current SRAM Type
-    0,  // Other             :1
-    0,  // Unknown           :1
-    0,  // NonBurst          :1
-    1,  // Burst             :1
-    0,  // PiplelineBurst    :1
-    1,  // Synchronous       :1
-    0,  // Asynchronous      :1
-    0   // Reserved          :9
-  },
+  { 0x0020, 0 },            // Maximum Size (32KB with 1K granularity)
+  { 0x0020, 0 },            // Install Size (32KB with 1K granularity)
+  { .Burst = 1, .Synchronous = 1 }, // Supported SRAM Type: Burst(bit3) + Synchronous(bit5)
+  { .Burst = 1, .Synchronous = 1 }, // Current SRAM Type: Burst(bit3) + Synchronous(bit5)
   0,                      // Cache Speed unknown
   CacheErrorNone,         // Error Correction
   CacheTypeInstruction,   // System Cache Type
   CacheAssociativity4Way, // Associativity
-  0x0020,                 // Maximum Size (32KB with 1K granularity)
-  0x0020,                 // Install Size (32KB with 1K granularity)
+  { 0x0020, 0 },          // Maximum Size (32KB with 1K granularity)
+  { 0x0020, 0 },          // Install Size (32KB with 1K granularity)
 };
 CHAR8               *mCacheInfoType7Strings_L1I[] = {
   "L1 Instruction",
@@ -162,36 +142,16 @@ SMBIOS_TABLE_TYPE7  mCacheInfoType7_L1D = {
   // Enabled/Disabled   :1  (Enabled)
   // Operational Mode   :2  (WB)
   // Reserved           :6
-  0x0020,                   // Maximum Size (32KB with 1K granularity)
-  0x0020,                   // Install Size (32KB with 1K granularity)
-  {
-    // Supported SRAM Type
-    0,  // Other             :1
-    0,  // Unknown           :1
-    0,  // NonBurst          :1
-    1,  // Burst             :1
-    0,  // PiplelineBurst    :1
-    1,  // Synchronous       :1
-    0,  // Asynchronous      :1
-    0   // Reserved          :9
-  },
-  {
-    // Current SRAM Type
-    0,  // Other             :1
-    0,  // Unknown           :1
-    0,  // NonBurst          :1
-    1,  // Burst             :1
-    0,  // PiplelineBurst    :1
-    1,  // Synchronous       :1
-    0,  // Asynchronous      :1
-    0   // Reserved          :9
-  },
+  { 0x0020, 0 },            // Maximum Size (32KB with 1K granularity)
+  { 0x0020, 0 },            // Install Size (32KB with 1K granularity)
+  { .Burst = 1, .Synchronous = 1 }, // Supported SRAM Type: Burst(bit3) + Synchronous(bit5)
+  { .Burst = 1, .Synchronous = 1 }, // Current SRAM Type: Burst(bit3) + Synchronous(bit5)
   0,                      // Cache Speed unknown
   CacheErrorNone,         // Error Correction
   CacheTypeData,          // System Cache Type
   CacheAssociativity4Way, // Associativity
-  0x0020,                 // Maximum Size (32KB with 1K granularity)
-  0x0020,                 // Install Size (32KB with 1K granularity)
+  { 0x0020, 0 },          // Maximum Size (32KB with 1K granularity)
+  { 0x0020, 0 },          // Install Size (32KB with 1K granularity)
 };
 CHAR8               *mCacheInfoType7Strings_L1D[] = {
   "L1 Data",
@@ -209,36 +169,16 @@ SMBIOS_TABLE_TYPE7  mCacheInfoType7_L2 = {
   // Enabled/Disabled   :1  (Enabled)
   // Operational Mode   :2  (WB)
   // Reserved           :6
-  0x0200,                   // Maximum Size (512KB with 1K granularity)
-  0x0200,                   // Install Size (512KB with 1K granularity)
-  {
-    // Supported SRAM Type
-    0,  // Other             :1
-    0,  // Unknown           :1
-    0,  // NonBurst          :1
-    1,  // Burst             :1
-    0,  // PiplelineBurst    :1
-    1,  // Synchronous       :1
-    0,  // Asynchronous      :1
-    0   // Reserved          :9
-  },
-  {
-    // Current SRAM Type
-    0,  // Other             :1
-    0,  // Unknown           :1
-    0,  // NonBurst          :1
-    1,  // Burst             :1
-    0,  // PiplelineBurst    :1
-    1,  // Synchronous       :1
-    0,  // Asynchronous      :1
-    0   // Reserved          :9
-  },
+  { 0x0200, 0 },            // Maximum Size (512KB with 1K granularity)
+  { 0x0200, 0 },            // Install Size (512KB with 1K granularity)
+  { .Burst = 1, .Synchronous = 1 }, // Supported SRAM Type: Burst(bit3) + Synchronous(bit5)
+  { .Burst = 1, .Synchronous = 1 }, // Current SRAM Type: Burst(bit3) + Synchronous(bit5)
   0,                       // Cache Speed unknown
   CacheErrorNone,          // Error Correction Multi
   CacheTypeUnified,        // System Cache Type
   CacheAssociativity16Way, // Associativity
-  0x0200,                  // Maximum Size (512KB with 1K granularity)
-  0x0200,                  // Install Size (512KB with 1K granularity)
+  { 0x0200, 0 },           // Maximum Size (512KB with 1K granularity)
+  { 0x0200, 0 },           // Install Size (512KB with 1K granularity)
 };
 CHAR8               *mCacheInfoType7Strings_L2[] = {
   "L2",

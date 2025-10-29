@@ -54,3 +54,6 @@
 [Guids]
   gFdtHobGuid                       ## PRODUCES
 
+[BuildOptions]
+  # Include path for libfdt.h from BaseFdtLib
+  GCC:*_*_*_CC_FLAGS = -I$(WORKSPACE)/MdePkg/Library/BaseFdtLib/libfdt/libfdt -I$(WORKSPACE)/MdePkg/Library/BaseFdtLib

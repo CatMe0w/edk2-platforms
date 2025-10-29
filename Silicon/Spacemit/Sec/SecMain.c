@@ -19,6 +19,7 @@
 #include <Library/PrePiLib.h>
 #include <Library/PrePiHobListPointerLib.h>
 #include <Library/SerialPortLib.h>
+#include <Guid/RiscVSecHobData.h>
 
 #include <Library/SpacemitSecLib.h>
 #include "SecMain.h"
@@ -68,12 +69,12 @@ SecStartup (
   )
 {
   EFI_HOB_HANDOFF_INFO_TABLE  *HobList;
-  EFI_RISCV_FIRMWARE_CONTEXT  FirmwareContext;
   EFI_STATUS                  Status;
   UINT64                      UefiMemoryBase;
   UINT64                      UefiMemorySize;
   UINT64                      StackBase;
   UINT64                      StackSize;
+  RISCV_SEC_HANDOFF_DATA      SecHandoffData;
 
   SerialPortInitialize ();
 
@@ -88,8 +89,12 @@ SecStartup (
     DeviceTreeAddress
     ));
 
-  FirmwareContext.BootHartId          = BootHartId;
-  SetFirmwareContextPointer (&FirmwareContext);
+  //
+  // EFI_RISCV_FIRMWARE_CONTEXT removed in commit 4d80dc68c6 (PI 1.9)
+  // Now we store BootHartId in RISCV_SEC_HANDOFF_DATA HOB for CpuDxe to consume
+  //
+  SecHandoffData.BootHartId = BootHartId;
+  SecHandoffData.FdtPointer = DeviceTreeAddress;
 
   StackBase      = FixedPcdGet64 (PcdSecStackBase);
   StackSize      = FixedPcdGet64 (PcdSecStackSize);
@@ -104,6 +109,19 @@ SecStartup (
               (VOID *)StackBase // The top of the UEFI Memory is reserved for the stacks
               );
   PrePeiSetHobList (HobList);
+
+  //
+  // Build GUID HOB with RISCV_SEC_HANDOFF_DATA for CpuDxe
+  // Use GUID value directly since it's not exported as external symbol
+  //
+  {
+    const EFI_GUID  RiscVSecHandoffHobGuid = RISCV_SEC_HANDOFF_HOB_GUID;
+    BuildGuidDataHob (
+      &RiscVSecHandoffHobGuid,
+      &SecHandoffData,
+      sizeof (RISCV_SEC_HANDOFF_DATA)
+      );
+  }
 
   SecInitializePlatform (DeviceTreeAddress);
 

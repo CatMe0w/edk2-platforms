@@ -42,5 +42,10 @@
   gSpacemitTokenSpaceGuid.PcdDefaultSerialNumber
   gSpacemitTokenSpaceGuid.PcdDefaultPartNumber
 
+[BuildOptions]
+  # Need to access libfdt internal headers for BaseFdtLib
+  # Include both libfdt and BaseFdtLib paths (latter provides stdint.h etc.)
+  GCC:*_*_*_CC_FLAGS = -I$(WORKSPACE)/MdePkg/Library/BaseFdtLib/libfdt/libfdt -I$(WORKSPACE)/MdePkg/Library/BaseFdtLib
+
 [Depex]
   gSpacemitPlatformInfoProtocolGuid

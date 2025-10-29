@@ -21,7 +21,7 @@
   DEFINE DEBUG_ON_SERIAL_PORT    = TRUE
   DEFINE EMU_VARIABLE_NV_MODE_ENABLE = FALSE
 
-  POSTBUILD                      = python Platform/Spacemit/PostBuild.py --post Platform/Spacemit/K1/MUSE-Pi-Pro/PostBuild.cfg
+  POSTBUILD                      = python3 Platform/Spacemit/PostBuild.py --post Platform/Spacemit/K1/MUSE-Pi-Pro/PostBuild.cfg
 
 [SkuIds]
   0|DEFAULT
@@ -76,6 +76,10 @@
   # Set PcdBootManagerMenuFile to UiApp (FILE_GUID = 462CAA21-7614-4503-836E-8AB6F4662331)
   gEfiMdeModulePkgTokenSpaceGuid.PcdBootManagerMenuFile|{ 0x21, 0xaa, 0x2c, 0x46, 0x14, 0x76, 0x03, 0x45, 0x83, 0x6e, 0x8a, 0xb6, 0xf4, 0x66, 0x23, 0x31 }
 
+  # RISC-V medany code model has +-2GB addressing limit. Force EFI apps to load
+  # at low addresses (ignore PE preferred address) to avoid relocation overflow.
+  gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE
+
   # Configurability to override RISC-V CPU Features
   # BIT 0 = Cache Management Operations. This bit is relevant only if
   # previous stage has feature enabled and user wants to disable it.
@@ -118,7 +122,8 @@
   gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].SourceClkMHz|208
   gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].BusWidth|4
   gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].DetectGpio|80
-  gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].PluginState|1
+  # Change Controller[0].PluginState to 1 if building for Milk-V Jupiter!!!
+  gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].PluginState|0
   gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].IsEmmc|FALSE
   gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].PIOTransferMode|TRUE
   gSpacemitK1TokenSpaceGuid.PcdMmcHostConfigs.Controller[0].DisableMultiBlock|FALSE
@@ -323,10 +328,11 @@
       NULL|MdeModulePkg/Library/BootMaintenanceManagerUiLib/BootMaintenanceManagerUiLib.inf
   }
 
-  Silicon/RISC-V/ProcessorPkg/Universal/FdtDxe/FdtDxe.inf {
-    <LibraryClasses>
-      RiscVCpuLib|Silicon/RISC-V/ProcessorPkg/Library/RiscVCpuLib/RiscVCpuLib.inf
-  }
+  # FdtDxe and RiscVCpuLib have been removed in July 2025 (commit aef25a47d7)
+  # Silicon/RISC-V/ProcessorPkg/Universal/FdtDxe/FdtDxe.inf {
+  #   <LibraryClasses>
+  #     RiscVCpuLib|Silicon/RISC-V/ProcessorPkg/Library/RiscVCpuLib/RiscVCpuLib.inf
+  # }
 
   # Device tree for K1
   Platform/Spacemit/K1/DeviceTree/K1DeviceTree.inf

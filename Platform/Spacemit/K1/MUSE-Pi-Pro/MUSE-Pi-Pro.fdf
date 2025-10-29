@@ -172,7 +172,8 @@ INF  ShellPkg/Application/Shell/Shell.inf
 
 INF  MdeModulePkg/Application/UiApp/UiApp.inf
 
-INF  Silicon/RISC-V/ProcessorPkg/Universal/FdtDxe/FdtDxe.inf
+# FdtDxe has been removed in July 2025 (commit aef25a47d7)
+#INF  Silicon/RISC-V/ProcessorPkg/Universal/FdtDxe/FdtDxe.inf
 
 # FDT fixup protocol
 INF Silicon/Spacemit/Drivers/FdtFixupDxe/FdtFixupDxe.inf
